@@ -1,6 +1,6 @@
 {
-  "lastChangelogVersion": "1.5.0",
-  "theme": "tokyonight_day/tokyonight_moon",
+  "lastChangelogVersion": "1.7.0",
+  "theme": "light/dark",
   "defaultProvider": "huggingface",
   "defaultModel": "deepseek-ai/DeepSeek-V4-Flash-0731",
   "hideThinkingBlock": true,
