@@ -22,7 +22,7 @@ vim.api.nvim_create_autocmd("User", {
 	callback = function(args)
 		-- mappings for split view
 		local buf_id = args.data.buf_id
-		map_split(buf_id, "<C-h>", "belowright horizontal")
+		map_split(buf_id, "<C-s>", "belowright horizontal")
 		map_split(buf_id, "<C-v>", "belowright vertical")
 		map_split(buf_id, "<C-t>", "tab")
 	end,
