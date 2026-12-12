@@ -86,6 +86,10 @@ opt.foldlevelstart = 99
 -- for security
 opt.modeline = false
 
+-- spelling
+opt.spell = true
+opt.spelllang = { "fr", "en" }
+
 -- overridden by guess-indent.nvim
 -- vim.cmd('set noexpandtab tabstop=2 shiftwidth=0 softtabstop=0 smarttab')
 

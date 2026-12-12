@@ -15,6 +15,9 @@ return {
 			},
 			plugins = {
 				marks = false,
+				spelling = {
+					enabled = false,
+				}
 			},
 		},
 		keys = {
