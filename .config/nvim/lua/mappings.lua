@@ -18,6 +18,8 @@ vim.keymap.set("n", "<Esc>", function()
 	end
 	-- clear global highlights
 	vim.cmd("noh")
+	-- clear multicursors
+	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
 end, { desc = "general clear highlights" })
 
 map("n", "go", "f{a<CR><Esc>O", { desc = "Split and enter" })

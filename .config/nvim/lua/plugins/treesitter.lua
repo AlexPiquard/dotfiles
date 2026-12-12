@@ -34,7 +34,7 @@ return {
 				keymaps = {
 					useDefaults = true,
 					-- disable "n" (nearEoL) and "in/an" (numbers, to use native in/an)
-					disabledDefaults = { "n", "in", "an" },
+					disabledDefaults = { "n", "in", "an", "Q" },
 				},
 			},
 		},
