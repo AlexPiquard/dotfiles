@@ -1,5 +1,7 @@
 local function set_theme(name)
 	vim.cmd("colorscheme " .. name)
+	-- tiny-glimmer resets CurSearch and MCurosr is linked to it, so we link directly to IncSearch
+	vim.api.nvim_set_hl(0, "MCursor", { link = "IncSearch" })
 end
 
 -- Background styles for floats and sidebars. Can be "dark", "transparent" or "normal"

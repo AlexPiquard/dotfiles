@@ -2,7 +2,6 @@ return {
 	{
 		-- Supercharge the rust experience
 		"mrcjkb/rustaceanvim",
-		version = "^8",
 		ft = "rust",
 		opts = {
 			tools = {
@@ -126,7 +125,6 @@ return {
 		--		- Invalid overlapped lifetime of mutable and shared (immutable) references
 		"cordx56/rustowl",
 		cond = vim.fn.executable("rustowl") == 1,
-		version = "*",
 		ft = "rust",
 		opts = {
 			-- Prevent server from starting if display is off

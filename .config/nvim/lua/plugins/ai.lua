@@ -19,7 +19,6 @@ end
 return {
 	{
 		"nickjvandyke/opencode.nvim",
-		version = "*", -- Latest stable release
 		keys = {
 			{
 				"<C-a>",
