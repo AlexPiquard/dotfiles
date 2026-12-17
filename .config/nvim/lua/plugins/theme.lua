@@ -1,7 +1,5 @@
 local function set_theme(name)
 	vim.cmd("colorscheme " .. name)
-	-- tiny-glimmer resets CurSearch and MCursor is linked to it, so we link directly to IncSearch
-	vim.api.nvim_set_hl(0, "MCursor", { link = "IncSearch" })
 end
 
 -- Background styles for floats and sidebars. Can be "dark", "transparent" or "normal"
@@ -148,7 +146,7 @@ return {
 				hl.TabLineSel = { fg = c.blue, bg = c.fg_gutter }
 				hl.TabLineFill = { fg = c.fg_sidebar, bg = c.bg }
 				-- Flash
-				hl.FlashLabel = { fg = c.bg, bg = "#d20065" }
+				hl.FlashLabel = { fg = c.bg, bg = c.magenta2 }
 				-- MiniInput
 				hl.MiniInputPrompt = { fg = c.blue2, bg = c.bg_statusline }
 				-- Treesitter context
