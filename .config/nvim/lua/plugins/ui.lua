@@ -201,14 +201,6 @@ return {
 	},
 
 	{
-		-- better fold (zc)
-		"kevinhwang91/nvim-ufo",
-		event = { "BufReadPost", "BufNewFile" },
-		dependencies = "kevinhwang91/promise-async",
-		opts = {},
-	},
-
-	{
 		-- indent visual guides
 		"lukas-reineke/indent-blankline.nvim",
 		event = { "BufReadPost", "BufNewFile" },
