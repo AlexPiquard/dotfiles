@@ -23,39 +23,7 @@ return {
 
 	dependencies = {
 		"saghen/blink.lib",
-		{
-			-- snippet plugin
-			"L3MON4D3/LuaSnip",
-			dependencies = {
-				"rafamadriz/friendly-snippets",
-				config = function()
-					require("luasnip.loaders.from_vscode").lazy_load()
-					require("luasnip.loaders.from_vscode").lazy_load({
-						paths = { vim.fn.stdpath("config") .. "/snippets" },
-					})
-				end,
-			},
-			build = "make install_jsregexp",
-			opts = {
-				history = true,
-				delete_check_events = "TextChanged",
-			},
-			keys = {
-				{
-					"<A-m>",
-					function()
-						if require("luasnip").jumpable(1) then
-							vim.schedule(function()
-								require("luasnip").jump(1)
-							end)
-							return true
-						end
-					end,
-					mode = { "i", "s" },
-					desc = "Snippet: Jump forward",
-				},
-			},
-		},
+		"rafamadriz/friendly-snippets",
 
 		-- adds words from entire project as completions
 		-- "mikavilpas/blink-ripgrep.nvim",
@@ -98,7 +66,6 @@ return {
 			}
 		end
 		return {
-			snippets = { preset = "luasnip" },
 			cmdline = { enabled = true },
 			appearance = { nerd_font_variant = "normal" },
 			fuzzy = {
@@ -163,7 +130,7 @@ return {
 					max_height = 30,
 					draw = {
 						treesitter = { "lsp" },
-						columns = { { "kind_icon" }, { "label", "kind", gap = 1 } },
+						columns = { { "kind_icon" }, { "label" }, { "kind" } },
 						components = {
 							kind_icon = {
 								text = function(ctx)
@@ -195,25 +162,10 @@ return {
 							},
 							label = {
 								text = function(ctx)
-									local highlights_info = require("colorful-menu").blink_highlights(ctx)
-									if highlights_info ~= nil then
-										-- Or you want to add more item to label
-										return highlights_info.label
-									else
-										return ctx.label
-									end
+									return require("colorful-menu").blink_components_text(ctx)
 								end,
 								highlight = function(ctx)
-									local highlights = {}
-									local highlights_info = require("colorful-menu").blink_highlights(ctx)
-									if highlights_info ~= nil then
-										highlights = highlights_info.highlights
-									end
-									for _, idx in ipairs(ctx.label_matched_indices) do
-										table.insert(highlights, { idx, idx + 1, group = "BlinkCmpLabelMatch" })
-									end
-									-- Do something else
-									return highlights
+									return require("colorful-menu").blink_components_highlight(ctx)
 								end,
 							},
 						},
