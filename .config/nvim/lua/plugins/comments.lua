@@ -36,25 +36,20 @@ return {
 			},
 		},
 	},
+
 	{
-		-- Comments supporting treesitter, dot repeat, left-right/up-down motions, hooks, and more
-		"numToStr/Comment.nvim",
-		event = { "BufReadPre", "BufNewFile" },
-		dependencies = {
-			{
-				"JoosepAlviste/nvim-ts-context-commentstring",
-				opts = {
-					enable_autocmd = false,
-				},
-			},
+		"JoosepAlviste/nvim-ts-context-commentstring",
+		opts = {
+			enable_autocmd = false,
 		},
 		config = function(_, opts)
-			local ts_pre_hook = require("ts_context_commentstring.integrations.comment_nvim").create_pre_hook()
-			require("Comment").setup(vim.tbl_deep_extend("force", opts, {
-				pre_hook = function(ctx)
-					return ts_pre_hook(ctx) or vim.bo.commentstring
-				end,
-			}))
+			local get_option = vim.filetype.get_option
+			vim.filetype.get_option = function(filetype, option)
+				return option == "commentstring"
+						and require("ts_context_commentstring.internal").calculate_commentstring()
+					or get_option(filetype, option)
+			end
+			require("ts_context_commentstring").setup(opts)
 		end,
 	},
 }
