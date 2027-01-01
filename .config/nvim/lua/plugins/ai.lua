@@ -21,25 +21,9 @@ return {
 		"nickjvandyke/opencode.nvim",
 		keys = {
 			{
-				"<C-a>",
-				function()
-					require("opencode").ask("@this: ")
-				end,
-				mode = { "n", "x" },
-				desc = "Ask OpenCode…",
-			},
-			{
-				"<C-x>",
-				function()
-					require("opencode").select()
-				end,
-				mode = { "n", "x" },
-				desc = "Select OpenCode…",
-			},
-			{
 				"go",
 				function()
-					return require("opencode").operator("@this ")
+					return require("opencode").operator()
 				end,
 				mode = { "n", "x" },
 				expr = true,
@@ -48,7 +32,7 @@ return {
 			{
 				"goo",
 				function()
-					return require("opencode").operator("@this ") .. "_"
+					return require("opencode").operator() .. "_"
 				end,
 				mode = "n",
 				expr = true,
